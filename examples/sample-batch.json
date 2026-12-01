@@ -1,0 +1,47 @@
+{
+  "companies": [
+    {
+      "name": "Northline Creative (sample)",
+      "domain": "northline-creative.example",
+      "country": "United States",
+      "employees": 42,
+      "industry": "Marketing agency",
+      "status": "ready",
+      "fit": 3,
+      "score": 70,
+      "source": "sample data",
+      "angle": "Hiring a Growth Director: the new hire will need a steady feed of conversations from week one.",
+      "proof": "P1: agency new-business engine",
+      "dossier": "SAMPLE DATA. Performance + brand agency, 42 people, Austin TX. Posted a Growth Director role 9 days ago.",
+      "contacts": [
+        { "first_name": "Sam", "last_name": "Rivera", "title": "Founder & CEO", "email": "sam@northline-creative.example",
+          "email_status": "verified", "apollo_person_id": "sample-person-1", "is_primary": true }
+      ],
+      "signals": [
+        { "type": "hiring", "title": "Hiring a Growth Director", "detail": "Careers page + LinkedIn job post",
+          "source_url": "https://northline-creative.example/careers", "strength": 3 }
+      ],
+      "messages": [
+        { "channel": "linkedin", "step": 1, "contact_ref": "sample-person-1",
+          "body": "Hi Sam, saw Northline is hiring a Growth Director after a busy year. Big step for a 40-person team. Would be good to be connected." },
+        { "channel": "email", "step": 1, "variant": "a", "contact_ref": "sample-person-1", "subject": "the growth director role",
+          "body": "Hi Sam,\n\nSaw Northline is hiring a Growth Director. That's a serious bet, and whoever you hire will still need good conversations landing on their desk every week.\n\nAt a 60-person design agency we built the system that does that part. The founder stopped losing Fridays to list building and qualified calls went up 40% in 90 days.\n\nI build it inside the agency and your team runs it. If you'd rather see proof first, search my name on YouTube.\n\nWant me to pull the 5 brands I'd hand your new director first?\n\nAlex" },
+        { "channel": "linkedin", "step": 2, "contact_ref": "sample-person-1",
+          "body": "Sam, curious about the new Growth Director. Will they build their own prospect list, or will someone hand them one? (I emailed too, no need to reply twice.)" },
+        { "channel": "email", "step": 2, "contact_ref": "sample-person-1",
+          "body": "Sam, one thing I keep seeing: month two is when a new BD hire starts asking who to call. Speed to lead is usually the cheapest fix. Want the 5 brands?\n\nAlex" },
+        { "channel": "email", "step": 3, "contact_ref": "sample-person-1",
+          "body": "Sam, I'll leave it here. If the new hire ever needs a first list, happy to build one so you can judge it yourself.\n\nAlex" }
+      ]
+    },
+    {
+      "name": "Tiny Studio (sample)",
+      "domain": "tiny-studio.example",
+      "status": "disqualified",
+      "fit": 0,
+      "disqualify_reason": "Fewer than 15 employees",
+      "source": "sample data",
+      "contacts": [{ "first_name": "Jo", "title": "Owner", "apollo_person_id": "sample-person-2" }]
+    }
+  ]
+}

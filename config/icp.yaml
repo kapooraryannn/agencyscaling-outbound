@@ -1,0 +1,62 @@
+# Who to target. The morning run turns this into Apollo searches and fit rules.
+# Example below: marketing agencies that are hiring for new business. Change it for any niche.
+
+name: "Growing agencies hiring for new business"
+
+people:
+  titles: [founder, co-founder, ceo, managing director, owner, president]
+  seniorities: [owner, founder, c_suite]
+  one_per_company: true                  # keep the most senior person only
+
+companies:
+  keywords:                              # Apollo organization keyword tags
+    - marketing agency
+    - digital marketing agency
+    - advertising agency
+    - performance marketing agency
+    - creative agency
+    - branding agency
+    - web design agency
+    - seo agency
+    - social media agency
+  locations: [United States, United Kingdom, Canada]
+  employee_ranges: ["11,50", "51,200"]
+  min_employees: 15
+
+# Buying signals, strongest first. weight = points toward the 0–100 score.
+signals:
+  - type: hiring
+    weight: 40
+    apollo_job_titles: [business development representative, sales development representative,
+                        business development manager, account executive, new business manager,
+                        growth manager, head of sales]
+    max_age_days: 30
+  - type: funding
+    weight: 30
+    max_age_days: 90
+  - type: leadership
+    weight: 25                           # new CEO / CMO / head of growth
+    max_age_days: 90
+  - type: expansion
+    weight: 20                           # new office, new market, headcount growth > 10% in 6 months
+    max_age_days: 120
+  - type: launch
+    weight: 15                           # new service line, rebrand, big client win
+    max_age_days: 60
+  - type: content
+    weight: 10                           # the founder posted about pipeline, sales or hiring pain
+    max_age_days: 30
+
+fit_score:                               # 0–3, used to decide who to keep
+  3: "Live buying signal plus a clear need for what you sell, and the right size"
+  2: "A dated signal from the last 60 days and a good profile"
+  1: "Weak or undated signal"
+  0: "Disqualified"
+
+disqualify_if:
+  - fewer than min_employees
+  - not actually the target type (e.g. an in-house team, a SaaS vendor, a solo freelancer)
+  - acquired or merged in the last 12 months
+  - already publicly shows a strong outbound / new-business engine
+  - wins work only through big-brand pitches and relationships
+  - is your own company, a current client, or on the do-not-contact list

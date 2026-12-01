@@ -1,0 +1,38 @@
+# One per line. Claude rewrites any draft that contains one of these (case-insensitive).
+# Lines starting with "pattern:" describe a sentence shape to avoid.
+I hope this finds you well
+I hope you are doing well
+I came across your profile
+I wanted to reach out
+just following up
+bumping this
+circling back
+touching base
+quick question
+in today's
+leverage
+streamline
+seamless
+unlock
+game-changer
+game changer
+end to end
+end-to-end
+synergy
+cutting-edge
+revolutionize
+actually
+genuinely
+truly
+Open to a 15-minute call
+Open to a quick call
+Worth comparing notes
+Let me know a time that works
+Would love to connect
+—
+pattern: "It's not X, it's Y" / "Not just X, but Y"
+pattern: three-item lists in a sentence ("faster, smarter, cheaper")
+pattern: a colon followed by a list in the middle of an email
+pattern: exclamation marks or emojis in a first email
+pattern: the same opening line for two prospects in one batch
+pattern: "P.S. this email was written by the system I'd build for you"

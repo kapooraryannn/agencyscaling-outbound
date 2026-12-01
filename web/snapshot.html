@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>A quick snapshot</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <style>
+    :root { --ink:#17201c; --muted:#5f6b65; --line:#e2e0d8; --act:#1d6b4f; }
+    body { margin:0; background:#f6f5f1; color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width:680px; margin:0 auto; padding:40px 20px 60px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; }
+    h1 { margin:0 0 8px; font-size:26px; line-height:1.25; }
+    .intro { color:var(--muted); margin:0 0 20px; white-space:pre-line; }
+    ol { padding-left:20px; margin:0; }
+    li { padding:12px 0; border-top:1px solid var(--line); }
+    li:first-child { border-top:0; }
+    li b { display:block; }
+    li span { color:var(--muted); }
+    .cta { display:inline-block; margin-top:24px; background:var(--act); color:#fff; text-decoration:none; padding:12px 18px; border-radius:10px; font-weight:600; }
+    .from { margin-top:18px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main><div class="card" id="snap">Loading…</div></main>
+  <script>
+    (async () => {
+      const el = document.getElementById("snap");
+      const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const token = new URLSearchParams(location.search).get("t");
+      if (!token) { el.textContent = "This link is incomplete."; return; }
+      const sb = window.supabase.createClient(window.CRM_CONFIG.supabaseUrl, window.CRM_CONFIG.supabaseAnonKey);
+      const { data, error } = await sb.rpc("get_snapshot", { p_token: token });
+      if (error || !data) { el.textContent = "This snapshot isn't available."; return; }
+      const safeUrl = /^https?:\/\//i.test(data.cta_url || "") ? data.cta_url : null;
+      document.title = data.title || "A quick snapshot";
+      el.innerHTML = `<h1>${esc(data.title || "A quick snapshot for " + data.company)}</h1>
+        ${data.intro ? `<p class="intro">${esc(data.intro)}</p>` : ""}
+        <ol>${(data.items || []).map((i) => `<li><b>${esc(i.name)}</b><span>${esc(i.why)}</span></li>`).join("")}</ol>
+        ${safeUrl ? `<a class="cta" href="${esc(safeUrl)}" target="_blank" rel="noopener">${esc(data.cta || "Book a call")}</a>` : ""}
+        ${data.from ? `<p class="from">${esc(data.from)}</p>` : ""}`;
+    })();
+  </script>
+</body>
+</html>

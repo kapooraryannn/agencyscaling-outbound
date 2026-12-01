@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+web/config.js
+
+# prospect data and exports: never commit real people's details
+batches/*
+!batches/.gitkeep
+exports/
+*.csv
+*.xlsx
+*.db
+*.sqlite
+
+# local
+.DS_Store
+node_modules/
+.supabase/
+supabase/.temp/

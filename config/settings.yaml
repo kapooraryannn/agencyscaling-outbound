@@ -1,0 +1,27 @@
+# Engine settings read by Claude's routines. Sending limits and gaps live in the CRM (Settings page) instead.
+
+supabase:
+  project_ref: "YOUR_PROJECT_REF"        # the part before .supabase.co
+  crm_url: "https://your-crm.example.com" # where your dashboard is hosted (used in alert links)
+
+you:
+  name: "Your Name"
+  timezone: "UTC"                        # IANA name, e.g. "America/New_York"; used for "today", schedules and caps
+  booking_link: "https://cal.com/you/discovery-call"
+
+prospecting:
+  run_time: "07:15"                      # local time for the morning run
+  new_prospects_per_day: 8               # target; never padded with weak fits
+  candidates_per_run: 25                 # how many to research before keeping the best
+  apollo_enrich_cap: 10                  # max Apollo email reveals (credits) per run
+  min_fit_to_keep: 2                     # 0–3 scale, see icp.yaml
+  ab_test_subjects: true                 # write two subject lines (variant a/b) for first emails
+
+evening:
+  run_time: "20:00"                      # local time for the reply check
+  reply_lookback_days: 3
+  build_snapshot_for_interested: true    # make the public "5 brands" page for interested replies
+
+safety:
+  never_send_without_approval: true      # the CRM's Send button or an explicit "send" in chat
+  linkedin_is_manual: true               # the engine drafts LinkedIn touches; you send them

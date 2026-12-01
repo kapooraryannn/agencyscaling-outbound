@@ -1,0 +1,13 @@
+# Used by the Supabase CLI (supabase functions deploy). The /setup command deploys through the Supabase connector
+# with the same settings.
+[functions.send-queued-emails]
+verify_jwt = false   # protected by the scheduler token or a team member's sign-in, checked in code
+
+[functions.notify]
+verify_jwt = false   # protected by the scheduler token, checked in code
+
+[functions.meeting-webhook]
+verify_jwt = false   # protected by ?key=MEETING_WEBHOOK_SECRET
+
+[functions.domain-health]
+verify_jwt = true

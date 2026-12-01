@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outbound CRM</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="card login-card">
+      <h1>Outbound CRM</h1>
+      <p class="muted">Sign in with your team account.</p>
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="top">
+      <div class="brand">Outbound CRM</div>
+      <nav id="nav">
+        <a href="#today">Today</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#replies">Replies</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#dnc">Do not contact</a>
+        <a href="#settings">Settings</a>
+      </nav>
+      <div class="who"><span id="who"></span> <button id="signout" class="btn ghost small">Sign out</button></div>
+    </header>
+    <div id="banner" class="banner hidden"></div>
+    <main id="view"></main>
+  </div>
+
+  <aside id="drawer" class="drawer hidden" aria-label="Prospect details"><div id="drawer-body"></div></aside>
+  <div id="scrim" class="scrim hidden"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
